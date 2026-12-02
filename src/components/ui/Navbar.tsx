@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { navLinks, profile } from "@/data/portfolio";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useRevealed } from "@/lib/loadStore";
-import { Close, Menu } from "./icons";
+import { Close, Download, Menu, WhatsApp } from "./icons";
+import { whatsappLink } from "@/lib/whatsapp";
 
 const ids = navLinks.map((l) => l.id);
 
@@ -78,12 +79,23 @@ export function Navbar() {
             })}
           </ul>
 
-          <a
-            href={`mailto:${profile.email}`}
-            className="hidden rounded-full border border-accent/40 px-4 py-2 text-[13px] font-semibold text-accent transition-colors hover:bg-accent hover:text-bg md:inline-block"
-          >
-            Hire me
-          </a>
+          <div className="hidden items-center gap-1 md:flex">
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold text-muted transition-colors hover:text-accent"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Resume
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="rounded-full border border-accent/40 px-4 py-2 text-[13px] font-semibold text-accent transition-colors hover:bg-accent hover:text-bg"
+            >
+              Hire me
+            </a>
+          </div>
 
           <button
             type="button"
@@ -139,6 +151,24 @@ export function Navbar() {
                 </motion.li>
               ))}
             </ul>
+            <div className="mb-6 flex flex-wrap gap-3">
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg"
+              >
+                <Download className="h-4 w-4" /> Download CV
+              </a>
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-2 rounded-full border border-accent/40 px-5 py-2.5 text-sm font-semibold text-accent"
+              >
+                <WhatsApp className="h-4 w-4" /> WhatsApp
+              </a>
+            </div>
             <a href={`mailto:${profile.email}`} className="font-mono text-sm text-accent">
               {profile.email}
             </a>

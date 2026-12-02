@@ -3,6 +3,7 @@ import { Loader } from "@/components/ui/Loader";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { Marquee } from "@/components/ui/Marquee";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { AmbientBackground } from "@/components/three/AmbientBackground";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -30,6 +31,7 @@ export default function Home() {
       </main>
       <Footer />
       <BackToTop />
+      <WhatsAppButton />
     </>
   );
 }

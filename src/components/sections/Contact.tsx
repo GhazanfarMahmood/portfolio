@@ -4,10 +4,12 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/Reveal";
-import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, Mail, Pinterest } from "@/components/ui/icons";
+import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, Mail, Pinterest, WhatsApp } from "@/components/ui/icons";
+import { whatsappLink } from "@/lib/whatsapp";
 
 const channels = [
   { label: "Email", value: profile.email, href: `mailto:${profile.email}`, Icon: Mail },
+  { label: "WhatsApp", value: "Chat with me directly", href: whatsappLink, Icon: WhatsApp },
   { label: "LinkedIn", value: "Connect professionally", href: profile.socials.linkedin, Icon: Linkedin },
   { label: "Instagram", value: "Behind the builds", href: profile.socials.instagram, Icon: Instagram },
   { label: "Facebook", value: "Say hello", href: profile.socials.facebook, Icon: Facebook },
@@ -20,12 +22,7 @@ export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  /**
-   * No backend required: the form validates, then opens the visitor's
-   * email client with the message pre-filled. To send from the server
-   * instead, POST these fields to a route handler (see README).
-   */
-  /** Sends the message to Web3Forms, which emails it to your Gmail. */
+  /** Sends the message to Web3Forms, which emails it to your Gmail (reply goes straight to the visitor). */
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -52,9 +49,9 @@ export function Contact() {
           from_name: "Portfolio Contact Form",
           name,
           email,
-          replyto: email, // pressing "Reply" in Gmail answers the visitor
+          replyto: email,
           message,
-          botcheck: "", // simple spam trap
+          botcheck: "",
         }),
       });
       const result = await res.json();
@@ -154,14 +151,26 @@ export function Contact() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <AnimatePresence mode="wait">
                   {status === "sent" ? (
-                    <motion.p key="sent" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className="flex items-center gap-2 text-sm text-accent" role="status">
-                      <Check className="h-4 w-4" /> Thanks! Your message is on its way, and I'll reply soon.
+                    <motion.p
+                      key="sent"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center gap-2 text-sm text-accent"
+                      role="status"
+                    >
+                      <Check className="h-4 w-4" /> Thanks! Your message is on its way, and I&apos;ll reply soon.
                     </motion.p>
                   ) : status === "error" ? (
-                    <motion.p key="error" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className="text-sm text-red-300" role="alert">
-                      Something went wrong. Please email me directly at {profile.email}.
+                    <motion.p
+                      key="error"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="text-sm text-red-300"
+                      role="alert"
+                    >
+                      Something went wrong. Please email me at {profile.email} or message me on WhatsApp.
                     </motion.p>
                   ) : (
                     <motion.p key="idle" className="text-sm text-muted" exit={{ opacity: 0 }}>

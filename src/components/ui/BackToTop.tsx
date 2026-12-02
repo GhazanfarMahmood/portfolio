@@ -28,7 +28,7 @@ export function BackToTop() {
           whileHover={{ y: -4 }}
           whileTap={{ scale: 0.92 }}
           transition={{ type: "spring", stiffness: 320, damping: 24 }}
-          className="group fixed right-5 bottom-5 z-50 grid h-14 w-14 place-items-center rounded-full border border-line bg-bg/80 text-accent shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-colors hover:bg-accent hover:text-bg sm:right-8 sm:bottom-8"
+          className="group fixed right-5 bottom-24 z-50 grid h-14 w-14 place-items-center rounded-full border border-line bg-bg/80 text-accent shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-colors hover:bg-accent hover:text-bg sm:right-8 sm:bottom-28"
         >
           {/* Scroll-progress ring */}
           <svg viewBox="0 0 56 56" className="absolute inset-0 -rotate-90" aria-hidden>

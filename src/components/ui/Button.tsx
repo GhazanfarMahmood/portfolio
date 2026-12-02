@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowUpRight } from "./icons";
+import { ArrowUpRight, Download } from "./icons";
 
 type Props = {
   href: string;
@@ -10,10 +10,11 @@ type Props = {
   variant?: "primary" | "ghost";
   external?: boolean;
   className?: string;
+  icon?: "arrow" | "download";
 };
 
 /** Pill button that is gently pulled toward the cursor (magnetic hover). */
-export function Button({ href, children, variant = "primary", external, className = "" }: Props) {
+export function Button({ href, children, variant = "primary", external, className = "", icon = "arrow" }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
   const reduce = useReducedMotion();
   const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 15 });
@@ -49,7 +50,11 @@ export function Button({ href, children, variant = "primary", external, classNam
         <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/40 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
       )}
       <span className="relative z-10">{children}</span>
-      <ArrowUpRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      {icon === "download" ? (
+        <Download className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+      ) : (
+        <ArrowUpRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      )}
     </motion.a>
   );
 }

@@ -152,14 +152,21 @@ export function Hero() {
               Building <span className="text-gradient">Digital Experiences</span> That Matter.
             </motion.p>
 
-            <motion.p variants={item} className="mt-5 max-w-lg text-base leading-relaxed text-muted [@media(max-height:820px)]:mt-3 [@media(max-height:820px)]:text-sm">
-              {profile.intro}
+            <motion.p variants={item} className="mt-5 max-w-xl text-base leading-relaxed text-muted [@media(max-height:820px)]:mt-3 [@media(max-height:820px)]:text-sm">
+              MERN Stack developer with 3+ years of experience building fast, scalable web applications with React,
+              Next.js, Node.js and TypeScript, plus <span className="font-semibold text-accent">WordPress</span> sites
+              with <span className="font-semibold text-accent">Elementor</span>, from pixel-perfect interfaces to the
+              APIs and AI integrations behind them. Currently leading the front-end team at{" "}
+              <span className="font-semibold text-ink">Stardomnow</span>.
             </motion.p>
 
             <motion.div variants={item} className="mt-9 flex flex-wrap gap-3 [@media(max-height:820px)]:mt-6">
               <Button href="#projects">Explore My Work</Button>
               <Button href="#contact" variant="ghost">
                 Contact Me
+              </Button>
+              <Button href={profile.resumeUrl} variant="ghost" external icon="download">
+                Download CV
               </Button>
             </motion.div>
           </motion.div>
