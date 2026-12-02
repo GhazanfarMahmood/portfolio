@@ -14,6 +14,8 @@ export const profile = {
     "MERN Stack developer with 3+ years of experience building fast, scalable web applications with React, Next.js, Node.js and TypeScript, plus WordPress sites with Elementor, from pixel-perfect interfaces to the APIs and AI integrations behind them. Currently leading the front-end team at Stardomnow.",
   location: "Remote · Worldwide", // TODO
   email: "ghazanfarmahmood14@gmail.com", // TODO
+  whatsapp: "+923085900270", // your number: country code + number, digits only
+  whatsappMessage: "Hi Ghazanfar, I found your portfolio and would like to discuss a project.",
   resumeUrl: "/Ghazanfar_Mahmood_Resume.pdf", // TODO: link to a PDF in /public, e.g. "/resume.pdf"
   socials: {
     linkedin: "https://linkedin.com/in/ghazanfarmahmood", // TODO
