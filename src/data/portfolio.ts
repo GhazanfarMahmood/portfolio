@@ -115,7 +115,7 @@ export const projectGroups: { id: ProjectGroupId; label: string; blurb: string }
   { id: "web", label: "HTML · CSS · JS", blurb: "Hand-coded, lightweight and fast static websites." },
 ];
 
-export type PreviewKind = "blog" | "chat" | "booking" | "dashboard" | "website" | "shop" | "kanban" | "landing";
+export type PreviewKind = "ai tool" | "blog" | "booking" | "crypto data" | "marketing" | "corporate" | "website" | "shop" | "healthcare" | "landing" | "dashboard";
 
 export type Project = {
   /** Which tab the project appears under */
