@@ -105,7 +105,7 @@ export function Contact() {
                     </span>
                     <span className="flex-1">
                       <span className="block font-mono text-[11px] tracking-[0.25em] text-muted uppercase">{label}</span>
-                      <span className="mt-1 block text-ink transition-colors group-hover:text-accent">{value}</span>
+                      <span className="mt-1 block text-ink transition-colors text-wrap break-all group-hover:text-accent">{value}</span>
                     </span>
                     <ArrowUpRight className="h-5 w-5 text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent" />
                   </a>
